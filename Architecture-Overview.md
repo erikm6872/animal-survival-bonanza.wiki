@@ -33,12 +33,12 @@ Three singletons, declared in `project.godot`:
   actually carries state across scenes: `selected_species` (set by
   character select, read by the player spawner) and `is_winter` (set by the
   pause menu, read by the terrain generator via a signal). See
-  [Species System](Species-System.md) and [World Generation](World-Generation.md).
+  [Species System](Species-System) and [World Generation](World-Generation).
 - **`DebugOverlay`** (`scenes/ui/debug_overlay.tscn`) — the `F1`/`F3`
   panels. Self-contained; doesn't interact with `GameState`.
 - **`PauseMenu`** (`scenes/ui/pause_menu.tscn`) — being an autoload (not
   part of the world scene) is what lets it survive the "Change Animal"
-  scene change back to character select. See [UI and Menus](UI-And-Menus.md).
+  scene change back to character select. See [UI and Menus](UI-And-Menus).
 
 ## Scene flow
 
@@ -80,7 +80,7 @@ work, not an intentional part of the game.
 
 `player_controller.gd` and `flight_controller.gd` independently implement
 component wiring, damage/death/respawn, and fur-color get/set — see
-[Movement Controllers](Movement-Controllers.md) for the reasoning. The
+[Movement Controllers](Movement-Controllers) for the reasoning. The
 short version: the two movement models (gravity + floor vs. no gravity +
 full 3D) are different enough that a shared base class would mean branching
 almost every line of `_physics_process`, and the working ground controller

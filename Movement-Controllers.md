@@ -1,7 +1,7 @@
 # Movement Controllers
 
 Two `CharacterBody3D` scripts, both driven by an `AnimalSpecies` resource
-(see [Species System](Species-System.md)):
+(see [Species System](Species-System)):
 
 - **`scripts/player/player_controller.gd`** — ground movement (Wolf, Stag).
 - **`scripts/player/flight_controller.gd`** — flight movement (Sparrow),
@@ -24,7 +24,7 @@ Both controllers:
 - Wire the same component set via `@onready`: `camera_pivot`/`spring_arm`/
   `camera` (third-person rig), `model` (the instanced species mesh),
   `hitbox`/`hitbox_shape` (melee), `damageable`, `stamina`, `hud`. See
-  [Combat System](Combat-System.md) for the component internals.
+  [Combat System](Combat-System) for the component internals.
 - `_spawn_model()` instances `species.model_scene` under `$Model` and
   applies a flip transform:
   ```gdscript
@@ -46,7 +46,7 @@ Both controllers:
   (`simple_bird_model.gd`) don't put it at the same relative path.
 - Implement matching `get_fur_color()`/`set_fur_color()`, so the pause
   menu's color picker doesn't need to know which controller is active (see
-  [UI and Menus](UI-And-Menus.md)). The Sparrow leaves `fur_mesh_path`
+  [UI and Menus](UI-And-Menus)). The Sparrow leaves `fur_mesh_path`
   empty and these become no-ops — it has no single tintable surface.
 - Attack: `hitbox.activate()` while `attack_time` is between
   `attack_hit_start` and `attack_hit_end` (computed from

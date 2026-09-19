@@ -27,11 +27,11 @@ The project's `run/main_scene`. `character_select.gd` hardcodes a
 `SPECIES_PATHS` list (currently Wolf, Stag, Sparrow), loads each
 `AnimalSpecies` resource, and generates one button per species showing its
 stats. Picking one sets `GameState.selected_species` and changes scene to
-`test_world.tscn` — see [Species System](Species-System.md) for what
+`test_world.tscn` — see [Species System](Species-System) for what
 happens from there.
 
 Adding a species to the roster (beyond authoring its `.tres`, per
-[Species System](Species-System.md#adding-a-new-species-same-movement-type))
+[Species System](Species-System#adding-a-new-species-same-movement-type))
 means adding its path to `SPECIES_PATHS` here.
 
 ## Pause menu (`scenes/ui/pause_menu.tscn`, autoload)
@@ -60,7 +60,7 @@ means adding its path to `SPECIES_PATHS` here.
 - **Season (Winter/Summer)** — toggles `GameState.is_winter` via
   `GameState.set_winter()`, which fires `season_changed` and triggers
   `terrain_generator.gd` to rebuild with the other palette. See
-  [World Generation](World-Generation.md).
+  [World Generation](World-Generation).
 - **Fur color** — a `ColorPickerButton` calling the current player's
   `set_fur_color()`/`get_fur_color()`. Labeled generically ("Fur Color,"
   not "Wolf Color") since any species could be active when this panel

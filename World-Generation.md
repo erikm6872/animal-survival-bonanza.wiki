@@ -48,7 +48,7 @@ the visible mesh can never disagree). Runs once in `_ready()`.
 **Height-based coloring:** vertex colors blend grass → bare rock → snow
 cap by height (`_height_color()`), so the mountains read as actual terrain
 instead of giant green hills. `GameState.season_changed` (see
-[UI and Menus](UI-And-Menus.md)) triggers a full `_build_mesh()` rebuild to
+[UI and Menus](UI-And-Menus)) triggers a full `_build_mesh()` rebuild to
 swap in a winter (pale/snow) or summer (green) palette — cheap enough at
 this resolution not to matter, and simpler than patching the color array
 in place.

@@ -49,7 +49,7 @@ clip names per animal (`Idle_Headlow` vs `Idle_2_HeadLow`, etc.) — see
 `assets/models/ATTRIBUTION.md` for the exact per-animal clip lists.
 
 `anim_ground_idle`/`anim_hop` are read only by `flight_controller.gd`, for
-the landed/hopping state — see [Movement Controllers](Movement-Controllers.md).
+the landed/hopping state — see [Movement Controllers](Movement-Controllers).
 Leaving them empty (the default) is correct for every ground species; the
 flight controller falls back to `anim_idle`/`anim_walk` if they're unset,
 so a flying species without dedicated ground clips still works, just with
@@ -102,7 +102,7 @@ reopen the same cycle risk from the resource side.
 1. Copy an existing `.tres` (e.g. `wolf_species.tres`) as a starting point.
 2. Point `model_scene` at the new model, set `model_scale` for its actual
    size (see the FBX-unit gotcha in
-   [World Generation](World-Generation.md#fbx-unit-gotcha) if it's imported
+   [World Generation](World-Generation#fbx-unit-gotcha) if it's imported
    from an FBX pack), and fill in the animation clip names the model
    actually has.
 3. Set `player_scene` to `res://scenes/player/player.tscn` (or

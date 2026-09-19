@@ -8,20 +8,20 @@ and what's planned next, see [docs/GDD.md](https://github.com/erikm6872/animal-s
 
 ## Pages
 
-- **[Architecture Overview](Architecture-Overview.md)** — scene flow,
+- **[Architecture Overview](Architecture-Overview)** — scene flow,
   autoloads, and the project's directory layout. Start here.
-- **[Species System](Species-System.md)** — `AnimalSpecies`, the
+- **[Species System](Species-System)** — `AnimalSpecies`, the
   data-driven resource that lets a new playable animal be a `.tres` file
   instead of a code change.
-- **[Movement Controllers](Movement-Controllers.md)** — the ground
+- **[Movement Controllers](Movement-Controllers)** — the ground
   (`player_controller.gd`) and flight (`flight_controller.gd`) controllers,
   why they're separate scripts, and the landing/hopping state machine.
-- **[Combat System](Combat-System.md)** — `Damageable`, `Hitbox`, `Stamina`:
+- **[Combat System](Combat-System)** — `Damageable`, `Hitbox`, `Stamina`:
   the reusable components behind health, melee attacks, and dodge i-frames.
-- **[World Generation](World-Generation.md)** — procedural terrain,
+- **[World Generation](World-Generation)** — procedural terrain,
   mountains, the river/waterfall/ponds, and biome scattering, all built at
   runtime from one source-of-truth height function.
-- **[UI and Menus](UI-And-Menus.md)** — character select, the pause menu,
+- **[UI and Menus](UI-And-Menus)** — character select, the pause menu,
   HUD, debug overlay, and the `GameState` autoload that ties scenes together.
 
 ## Conventions worth knowing up front
@@ -29,19 +29,19 @@ and what's planned next, see [docs/GDD.md](https://github.com/erikm6872/animal-s
 - **Models face +Z; the game is -Z-forward.** Every imported model gets a
   `Transform3D` with negative X/Z scale applied to flip it, and movement
   math uses `atan2(-dir.x, -dir.z)` accordingly. See
-  [Movement Controllers](Movement-Controllers.md).
+  [Movement Controllers](Movement-Controllers).
 - **No `preload()` defaults on `species`/`player_scene` fields.** These
   fields sit right at the bottom of a dependency cycle
   (`AnimalSpecies` → a controller scene → a species `.tres` → `AnimalSpecies`
   again) — a `preload()` default would make that cycle compile-time instead
   of runtime. Every species resource sets `player_scene` explicitly, and
   every controller falls back to `load()` (not `preload()`) inside
-  `_ready()`. See [Species System](Species-System.md).
+  `_ready()`. See [Species System](Species-System).
 - **One height function, queried everywhere.** `TerrainHeight.get_height()`
   is the only place ground height is computed — the terrain mesh, its
   collision, spawn points, tree placement, and the river/waterfall/pond
   beds all call it instead of maintaining their own copy. See
-  [World Generation](World-Generation.md).
+  [World Generation](World-Generation).
 - **Vertex colors are linear; `albedo_color` is sRGB.** Anything writing
   directly into a mesh's `ARRAY_COLOR` needs `.srgb_to_linear()` first, or
   colors render far paler than the numbers suggest. Bit us once already in
